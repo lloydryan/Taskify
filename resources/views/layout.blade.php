@@ -24,7 +24,7 @@
         <!-- Page Content -->
         <div id="content" class="flex-grow-1">
             <button id="toggleBtn" class="btn mb-3">
-                ☰
+                <i id="toggleIcon" class="bi bi-list"></i>
             </button>
 
             <header>
@@ -48,12 +48,24 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
    <script>
-        const toggleBtn = document.getElementById('toggleBtn');
-        const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const toggleIcon = document.getElementById('toggleIcon');
+    const sidebar = document.getElementById('sidebar');
 
-        toggleBtn.addEventListener('click', () => {
-            sidebar.classList.toggle('collapsed-sidebar');
-        });
-    </script>
+    toggleBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed-sidebar');
+
+        // Switch icon between ☰ and ✖
+        if (sidebar.classList.contains('collapsed-sidebar')) {
+            toggleIcon.classList.remove('bi-x');
+            toggleIcon.classList.add('bi-list');
+        } else {
+            toggleIcon.classList.remove('bi-list');
+            toggleIcon.classList.add('bi-x');
+        }
+    });
+</script>
+
+
 </body>
 </html>
